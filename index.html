@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThumbnailScore — Free AI YouTube Thumbnail Analyzer</title>
+<meta name="description" content="Score your YouTube thumbnail in seconds. Contrast, text, face, color and small-size readability analysis with an estimated CTR range. Free and open source.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">🎯 Thumbnail<span>Score</span></div>
+  <nav>
+    <a href="#analyzer">Analyzer</a>
+    <a href="#compare">A/B Compare</a>
+    <a href="#history">My Projects</a>
+    <a href="#report">Report Real CTR</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Will your thumbnail get the click?</h1>
+    <p>Drop a thumbnail. Get an instant 0–100 score, a full breakdown, and an estimated CTR range — free, private, no sign-up. Everything runs in your browser.</p>
+  </section>
+
+  <section id="analyzer" class="card">
+    <div id="dropzone" class="dropzone" tabindex="0">
+      <p class="dz-title">Drag &amp; drop your thumbnail here</p>
+      <p class="dz-sub">or click to browse · JPG / PNG / WebP · 1280×720 recommended</p>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="score-panel">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-num"><span id="scoreNum">–</span><small>/100</small></div>
+        </div>
+        <div class="score-meta">
+          <div id="scoreVerdict" class="verdict">–</div>
+          <div class="ctr">Estimated CTR range: <strong id="ctrRange">–</strong></div>
+          <div class="ctr-note">Heuristic model v0.1 — improves as creators report real results below.</div>
+          <label class="video-title-label">Video title (optional, for your project history)
+            <input type="text" id="videoTitle" placeholder="e.g. Why Smart People Stay Broke">
+          </label>
+          <button id="saveBtn" class="btn primary">Save to My Projects</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>Breakdown</h3>
+          <div id="breakdown"></div>
+        </div>
+        <div class="panel">
+          <h3>Tips to raise your score</h3>
+          <ul id="tips" class="tips"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Small-size readability simulator</h3>
+        <p class="muted">Most viewers see your thumbnail tiny. If it doesn't read at 120px, it won't get clicked.</p>
+        <div class="sim-row">
+          <figure><img id="simLarge" alt="Thumbnail at feed size"><figcaption>Feed size</figcaption></figure>
+          <figure><img id="sim120" alt="Thumbnail at 120px"><figcaption>120px</figcaption></figure>
+          <figure><img id="sim60" alt="Thumbnail at 60px"><figcaption>60px</figcaption></figure>
+        </div>
+        <h4>YouTube feed mockup</h4>
+        <div class="feed-mock">
+          <div class="feed-item">
+            <img id="feedThumb" alt="Your thumbnail in a feed">
+            <div class="feed-text"><div class="feed-title" id="feedTitle">Your Video Title Here</div><div class="feed-sub">Your Channel · 1.2K views · 3 hours ago</div></div>
+          </div>
+          <div class="feed-item dim">
+            <div class="feed-placeholder">Competing video</div>
+            <div class="feed-text"><div class="feed-title">10 Money Mistakes You're Making</div><div class="feed-sub">Finance Daily · 84K views · 1 day ago</div></div>
+          </div>
+          <div class="feed-item dim">
+            <div class="feed-placeholder alt">Competing video</div>
+            <div class="feed-text"><div class="feed-title">I Tried Saving $1,000 in 30 Days</div><div class="feed-sub">Budget Lab · 12K views · 5 hours ago</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="card">
+    <h2>A/B Compare</h2>
+    <p class="muted">Score two thumbnails side by side and pick the stronger one before you publish.</p>
+    <div class="compare-grid">
+      <div class="compare-slot" id="slotA">
+        <h3>Version A</h3>
+        <label class="btn">Upload A<input type="file" id="fileA" accept="image/*" hidden></label>
+        <div class="compare-out" id="outA"></div>
+      </div>
+      <div class="compare-slot" id="slotB">
+        <h3>Version B</h3>
+        <label class="btn">Upload B<input type="file" id="fileB" accept="image/*" hidden></label>
+        <div class="compare-out" id="outB"></div>
+      </div>
+    </div>
+    <div id="compareVerdict" class="verdict hidden"></div>
+  </section>
+
+  <section id="history" class="card">
+    <h2>My Projects</h2>
+    <p class="muted">Your scored thumbnails live here (saved in your browser). Track what worked, reuse what won.</p>
+    <div id="historyGrid" class="history-grid"><p class="muted">No projects yet — score your first thumbnail above.</p></div>
+    <button id="exportBtn" class="btn">Export my data (JSON)</button>
+  </section>
+
+  <section id="report" class="card">
+    <h2>Report your real CTR</h2>
+    <p class="muted">This is how ThumbnailScore gets smarter. After your video runs, tell us the real CTR from YouTube Studio. Your report (features only, no image) joins the open dataset and improves predictions for everyone.</p>
+    <form id="reportForm">
+      <label>Which saved project?
+        <select id="reportProject"></select>
+      </label>
+      <label>Real CTR from YouTube Studio (%)
+        <input type="number" id="reportCtr" step="0.1" min="0" max="100" required placeholder="e.g. 4.8">
+      </label>
+      <label>Impressions (optional)
+        <input type="number" id="reportImpr" min="0" placeholder="e.g. 12000">
+      </label>
+      <button type="submit" class="btn primary">Submit report</button>
+      <span id="reportMsg" class="muted"></span>
+    </form>
+  </section>
+
+  <section id="how" class="card">
+    <h2>How it works</h2>
+    <ol class="how-list">
+      <li><strong>Contrast &amp; brightness</strong> — measured from luminance spread; flat, washed-out thumbnails lose in the feed.</li>
+      <li><strong>Text load</strong> — estimates how much of the frame is text-like detail; thumbnails with ≤3 huge words win.</li>
+      <li><strong>Face &amp; emotion</strong> — detects face-like regions; a big expressive face is the strongest known CTR driver.</li>
+      <li><strong>Color pop</strong> — saturation balance; vivid but not chaotic.</li>
+      <li><strong>Small-size readability</strong> — edge/detail survival when shrunk to 120px and 60px.</li>
+    </ol>
+    <p>The score is a transparent weighted model. The estimated CTR range starts as a heuristic and is recalibrated against the open dataset of real creator reports — the more reports, the sharper the predictions. See the README for the full methodology.</p>
+  </section>
+</main>
+
+<footer>
+  <p>ThumbnailScore is free &amp; open source (MIT). Your images never leave your browser. Built for creators, by creators.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+{
+  "model": "heuristic-0.1",
+  "description": "Seed dataset for ThumbnailScore CTR calibration. Rows marked synthetic-seed are illustrative placeholders; real rows come from creator reports via the Report Real CTR form.",
+  "rows": [
+    {
+      "id": "seed-001",
+      "source": "real",
+      "label": "Fox mascot CTR thumbnail (SMART BUT BROKE?)",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 90.5,
+        "lumStd": 80.2,
+        "satMean": 0.752,
+        "satStd": 0.353,
+        "edgeDensity": 67.15,
+        "strongEdgeRatio": 0.2549,
+        "skinRatio": 0.0957,
+        "contrastRetention": 0.893,
+        "smallStd": 71.6
+      },
+      "score": 81,
+      "estimatedCtr": [
+        5.8,
+        10.3
+      ],
+      "realCtr": 0.9,
+      "impressions": 114,
+      "note": "New channel, tiny sample \u2014 model overestimates; recalibration target."
+    },
+    {
+      "id": "seed-002",
+      "source": "real",
+      "label": "Whiteboard-style thumbnail (DOCTORS GO BROKE?)",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 228.0,
+        "lumStd": 30.3,
+        "satMean": 0.075,
+        "satStd": 0.096,
+        "edgeDensity": 26.12,
+        "strongEdgeRatio": 0.1216,
+        "skinRatio": 0.076,
+        "contrastRetention": 0.677,
+        "smallStd": 20.5
+      },
+      "score": 60,
+      "estimatedCtr": [
+        4.5,
+        8.1
+      ],
+      "realCtr": null,
+      "impressions": null,
+      "note": "Live since 2026-12-17 evening; real CTR pending."
+    },
+    {
+      "id": "seed-003",
+      "source": "synthetic-seed",
+      "label": "Shocked face + 3 words",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 63.5,
+        "lumStd": 63.4,
+        "satMean": 0.229,
+        "satStd": 0.117,
+        "edgeDensity": 16.64,
+        "strongEdgeRatio": 0.2088,
+        "skinRatio": 0.22,
+        "contrastRetention": 0.585,
+        "smallStd": 37.1
+      },
+      "score": 70,
+      "estimatedCtr": [
+        5.1,
+        9.2
+      ],
+      "realCtr": 5.3,
+      "impressions": 15128,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-004",
+      "source": "synthetic-seed",
+      "label": "Before/after split",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 144.3,
+        "lumStd": 39.0,
+        "satMean": 0.415,
+        "satStd": 0.265,
+        "edgeDensity": 59.52,
+        "strongEdgeRatio": 0.1994,
+        "skinRatio": 0.15,
+        "contrastRetention": 0.638,
+        "smallStd": 24.9
+      },
+      "score": 72,
+      "estimatedCtr": [
+        5.3,
+        9.4
+      ],
+      "realCtr": 6.3,
+      "impressions": 1225,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-005",
+      "source": "synthetic-seed",
+      "label": "Red arrow + object",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 82.4,
+        "lumStd": 70.5,
+        "satMean": 0.325,
+        "satStd": 0.133,
+        "edgeDensity": 34.74,
+        "strongEdgeRatio": 0.0681,
+        "skinRatio": 0.08,
+        "contrastRetention": 0.591,
+        "smallStd": 41.7
+      },
+      "score": 73,
+      "estimatedCtr": [
+        5.3,
+        9.5
+      ],
+      "realCtr": 5.3,
+      "impressions": 23341,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-006",
+      "source": "synthetic-seed",
+      "label": "Text-heavy tutorial",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 173.0,
+        "lumStd": 61.2,
+        "satMean": 0.524,
+        "satStd": 0.211,
+        "edgeDensity": 49.58,
+        "strongEdgeRatio": 0.2727,
+        "skinRatio": 0.15,
+        "contrastRetention": 0.582,
+        "smallStd": 35.6
+      },
+      "score": 70,
+      "estimatedCtr": [
+        5.1,
+        9.2
+      ],
+      "realCtr": 4.7,
+      "impressions": 58828,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-007",
+      "source": "synthetic-seed",
+      "label": "Dark moody cinematic",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 140.8,
+        "lumStd": 76.7,
+        "satMean": 0.508,
+        "satStd": 0.064,
+        "edgeDensity": 62.66,
+        "strongEdgeRatio": 0.0715,
+        "skinRatio": 0.08,
+        "contrastRetention": 0.944,
+        "smallStd": 72.4
+      },
+      "score": 83,
+      "estimatedCtr": [
+        5.9,
+        10.6
+      ],
+      "realCtr": 8.7,
+      "impressions": 25711,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-008",
+      "source": "synthetic-seed",
+      "label": "Bright face close-up",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 149.0,
+        "lumStd": 41.7,
+        "satMean": 0.287,
+        "satStd": 0.161,
+        "edgeDensity": 18.93,
+        "strongEdgeRatio": 0.0666,
+        "skinRatio": 0.08,
+        "contrastRetention": 0.831,
+        "smallStd": 34.6
+      },
+      "score": 70,
+      "estimatedCtr": [
+        5.1,
+        9.2
+      ],
+      "realCtr": 6.6,
+      "impressions": 42413,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-009",
+      "source": "synthetic-seed",
+      "label": "Number list (7 tips)",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 162.1,
+        "lumStd": 35.3,
+        "satMean": 0.156,
+        "satStd": 0.164,
+        "edgeDensity": 57.26,
+        "strongEdgeRatio": 0.2772,
+        "skinRatio": 0.22,
+        "contrastRetention": 0.638,
+        "smallStd": 22.5
+      },
+      "score": 59,
+      "estimatedCtr": [
+        4.5,
+        8.0
+      ],
+      "realCtr": 4.2,
+      "impressions": 4465,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-010",
+      "source": "synthetic-seed",
+      "label": "Mystery blur object",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 64.5,
+        "lumStd": 38.7,
+        "satMean": 0.255,
+        "satStd": 0.13,
+        "edgeDensity": 51.05,
+        "strongEdgeRatio": 0.067,
+        "skinRatio": 0.22,
+        "contrastRetention": 0.901,
+        "smallStd": 34.9
+      },
+      "score": 71,
+      "estimatedCtr": [
+        5.2,
+        9.3
+      ],
+      "realCtr": 4.8,
+      "impressions": 26728,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-011",
+      "source": "synthetic-seed",
+      "label": "Two faces arguing",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 150.0,
+        "lumStd": 78.1,
+        "satMean": 0.143,
+        "satStd": 0.092,
+        "edgeDensity": 64.38,
+        "strongEdgeRatio": 0.2111,
+        "skinRatio": 0.22,
+        "contrastRetention": 0.655,
+        "smallStd": 51.2
+      },
+      "score": 74,
+      "estimatedCtr": [
+        5.4,
+        9.6
+      ],
+      "realCtr": 6.4,
+      "impressions": 26975,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-012",
+      "source": "synthetic-seed",
+      "label": "Minimal text logo style",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 199.6,
+        "lumStd": 46.7,
+        "satMean": 0.14,
+        "satStd": 0.198,
+        "edgeDensity": 52.43,
+        "strongEdgeRatio": 0.2141,
+        "skinRatio": 0.001,
+        "contrastRetention": 0.611,
+        "smallStd": 28.6
+      },
+      "score": 45,
+      "estimatedCtr": [
+        3.6,
+        6.4
+      ],
+      "realCtr": 2.8,
+      "impressions": 39886,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-013",
+      "source": "synthetic-seed",
+      "label": "Money stack + face",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 113.4,
+        "lumStd": 28.8,
+        "satMean": 0.697,
+        "satStd": 0.209,
+        "edgeDensity": 63.66,
+        "strongEdgeRatio": 0.2722,
+        "skinRatio": 0.001,
+        "contrastRetention": 0.822,
+        "smallStd": 23.7
+      },
+      "score": 49,
+      "estimatedCtr": [
+        3.9,
+        6.9
+      ],
+      "realCtr": 2.8,
+      "impressions": 50009,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-014",
+      "source": "synthetic-seed",
+      "label": "Whiteboard dense board",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 149.7,
+        "lumStd": 41.0,
+        "satMean": 0.123,
+        "satStd": 0.18,
+        "edgeDensity": 42.92,
+        "strongEdgeRatio": 0.1325,
+        "skinRatio": 0.08,
+        "contrastRetention": 0.939,
+        "smallStd": 38.5
+      },
+      "score": 73,
+      "estimatedCtr": [
+        5.3,
+        9.5
+      ],
+      "realCtr": 7.3,
+      "impressions": 7773,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-015",
+      "source": "synthetic-seed",
+      "label": "Screenshot + circle",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 101.8,
+        "lumStd": 77.2,
+        "satMean": 0.465,
+        "satStd": 0.233,
+        "edgeDensity": 44.17,
+        "strongEdgeRatio": 0.0513,
+        "skinRatio": 0.02,
+        "contrastRetention": 0.766,
+        "smallStd": 59.1
+      },
+      "score": 75,
+      "estimatedCtr": [
+        5.5,
+        9.7
+      ],
+      "realCtr": 7.5,
+      "impressions": 837,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-016",
+      "source": "synthetic-seed",
+      "label": "Extreme close-up object",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 128.4,
+        "lumStd": 60.9,
+        "satMean": 0.123,
+        "satStd": 0.159,
+        "edgeDensity": 46.2,
+        "strongEdgeRatio": 0.276,
+        "skinRatio": 0.08,
+        "contrastRetention": 0.646,
+        "smallStd": 39.4
+      },
+      "score": 63,
+      "estimatedCtr": [
+        4.7,
+        8.4
+      ],
+      "realCtr": 4.1,
+      "impressions": 5961,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-017",
+      "source": "synthetic-seed",
+      "label": "Pastel flat illustration",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 128.0,
+        "lumStd": 30.1,
+        "satMean": 0.095,
+        "satStd": 0.278,
+        "edgeDensity": 24.08,
+        "strongEdgeRatio": 0.2168,
+        "skinRatio": 0.02,
+        "contrastRetention": 0.814,
+        "smallStd": 24.5
+      },
+      "score": 57,
+      "estimatedCtr": [
+        4.4,
+        7.7
+      ],
+      "realCtr": 6.7,
+      "impressions": 35381,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-018",
+      "source": "synthetic-seed",
+      "label": "Neon gaming style",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 119.2,
+        "lumStd": 77.3,
+        "satMean": 0.188,
+        "satStd": 0.212,
+        "edgeDensity": 51.94,
+        "strongEdgeRatio": 0.2071,
+        "skinRatio": 0.02,
+        "contrastRetention": 0.835,
+        "smallStd": 64.6
+      },
+      "score": 71,
+      "estimatedCtr": [
+        5.2,
+        9.3
+      ],
+      "realCtr": 5.3,
+      "impressions": 25272,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-019",
+      "source": "synthetic-seed",
+      "label": "Sad face + question",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 132.5,
+        "lumStd": 51.3,
+        "satMean": 0.129,
+        "satStd": 0.117,
+        "edgeDensity": 15.4,
+        "strongEdgeRatio": 0.1013,
+        "skinRatio": 0.22,
+        "contrastRetention": 0.772,
+        "smallStd": 39.6
+      },
+      "score": 76,
+      "estimatedCtr": [
+        5.5,
+        9.8
+      ],
+      "realCtr": 6.6,
+      "impressions": 47189,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    },
+    {
+      "id": "seed-020",
+      "source": "synthetic-seed",
+      "label": "Transformation arrow",
+      "features": {
+        "width": 1280,
+        "height": 720,
+        "lumMean": 92.1,
+        "lumStd": 62.9,
+        "satMean": 0.639,
+        "satStd": 0.308,
+        "edgeDensity": 44.66,
+        "strongEdgeRatio": 0.0291,
+        "skinRatio": 0.02,
+        "contrastRetention": 0.661,
+        "smallStd": 41.6
+      },
+      "score": 68,
+      "estimatedCtr": [
+        5.0,
+        8.9
+      ],
+      "realCtr": 5.5,
+      "impressions": 48205,
+      "note": "Synthetic seed row \u2014 replace with real creator reports."
+    }
+  ]
+}

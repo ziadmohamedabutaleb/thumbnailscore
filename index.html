@@ -43,8 +43,15 @@
         </div>
         <div class="score-meta">
           <div id="scoreVerdict" class="verdict">–</div>
-          <div class="ctr">Estimated CTR range: <strong id="ctrRange">–</strong></div>
-          <div class="ctr-note">Heuristic model v0.1 — improves as creators report real results below.</div>
+          <div class="ctr">Estimated CTR range: <strong id="ctrRange">–</strong> <span id="ctrConf" class="muted"></span></div>
+          <div class="ctr-note" id="ctrNote">Model v0.2 — the score rates the thumbnail; the CTR estimate adjusts for your channel stage below.</div>
+          <label class="video-title-label">Channel stage (affects CTR estimate only)
+            <select id="channelStage">
+              <option value="new">New channel (&lt;100 subs / first videos)</option>
+              <option value="growing" selected>Growing (100 – 10K subs)</option>
+              <option value="established">Established (10K+ subs)</option>
+            </select>
+          </label>
           <label class="video-title-label">Video title (optional, for your project history)
             <input type="text" id="videoTitle" placeholder="e.g. Why Smart People Stay Broke">
           </label>
@@ -151,5 +158,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script data-goatcounter="https://thumbnailscore.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

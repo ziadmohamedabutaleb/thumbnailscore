@@ -1,11 +1,11 @@
 "use strict";
-/* ThumbnailScore v0.1 — transparent heuristic scoring engine.
+/* ThumbnailScore v0.2 — transparent heuristic scoring engine.
    Everything runs locally in the browser. No image ever leaves the device.
    The CTR model is a weighted heuristic (see WEIGHTS) recalibrated against
    the open dataset of creator-reported real CTRs (data/sample-dataset.json).
    Model version is stamped on every saved project so old scores stay honest. */
 
-const MODEL_VERSION = "heuristic-0.1";
+const MODEL_VERSION = "heuristic-0.2";
 const WEIGHTS = { contrast: 0.20, text: 0.20, face: 0.25, color: 0.15, readability: 0.20 };
 
 const $ = (id) => document.getElementById(id);
@@ -133,11 +133,25 @@ function scoreFeatures(f) {
     WEIGHTS.readability * parts.readability
   ));
 
-  // Estimated CTR range: heuristic mapping, recalibrated by reported data.
-  const base = 1.2 + (total / 100) * 8.5;               // 1.2% … 9.7%
-  const ctrLow = Math.max(0.5, base * 0.72), ctrHigh = base * 1.28;
+  // Estimated CTR range (model v0.2): the 0-100 score rates thumbnail quality;
+  // CTR also depends on channel context. v0.2 shrinks the raw estimate toward a
+  // 1.8% new-channel baseline, calibrated on the first real reported row
+  // (score 81 -> raw 8.1% but real 0.9% at 114 impressions on a new channel).
+  // Shrinkage factors: new 0.25, growing 0.55, established 1.0. Ranges widen
+  // as confidence drops. Every reported row refits these factors over time.
+  const stage = (typeof document !== "undefined" && document.getElementById("channelStage"))
+    ? document.getElementById("channelStage").value : "growing";
+  const STAGE = {
+    new:         { shrink: 0.25, spread: 0.45, conf: "low confidence — new channels vary wildly" },
+    growing:     { shrink: 0.55, spread: 0.35, conf: "medium confidence" },
+    established: { shrink: 1.00, spread: 0.28, conf: "higher confidence" }
+  }[stage] || { shrink: 0.55, spread: 0.35, conf: "medium confidence" };
+  const rawBase = 1.2 + (total / 100) * 8.5;            // 1.2% … 9.7%
+  const base = 1.8 + (rawBase - 1.8) * STAGE.shrink;
+  const ctrLow = Math.max(0.3, base * (1 - STAGE.spread)), ctrHigh = base * (1 + STAGE.spread);
 
-  return { parts, total, ctr: [ +ctrLow.toFixed(1), +ctrHigh.toFixed(1) ] };
+  return { parts, total, ctr: [ +ctrLow.toFixed(1), +ctrHigh.toFixed(1) ],
+           ctrRaw: +rawBase.toFixed(1), ctrConf: STAGE.conf, stage };
 }
 
 function makeTips(f, parts) {
@@ -172,9 +186,9 @@ function barHTML(label, v) {
 async function analyze(file) {
   const { img, url } = await loadImage(file);
   const features = extractFeatures(img);
-  const { parts, total, ctr } = scoreFeatures(features);
+  const { parts, total, ctr, ctrRaw, ctrConf, stage } = scoreFeatures(features);
   const tips = makeTips(features, parts);
-  return { img, url, features, parts, total, ctr, tips, name: file.name };
+  return { img, url, features, parts, total, ctr, ctrRaw, ctrConf, stage, tips, name: file.name };
 }
 
 function renderMain(res) {
@@ -186,6 +200,7 @@ function renderMain(res) {
   ring.style.stroke = res.total >= 65 ? "var(--good)" : res.total >= 45 ? "var(--mid)" : "var(--bad)";
   $("scoreVerdict").textContent = verdictFor(res.total);
   $("ctrRange").textContent = `${res.ctr[0]}% – ${res.ctr[1]}%`;
+  if ($("ctrConf")) $("ctrConf").textContent = res.ctrConf ? `(${res.ctrConf}; unadjusted ${res.ctrRaw}%)` : "";
   $("breakdown").innerHTML =
     barHTML("Contrast & brightness", res.parts.contrast) +
     barHTML("Text load (≤3 huge words)", res.parts.text) +
@@ -241,6 +256,12 @@ dz.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") fi
 dz.addEventListener("drop", async e => { const f = e.dataTransfer.files[0]; if (f) renderMain(await analyze(f)); });
 fi.addEventListener("change", async () => { if (fi.files[0]) renderMain(await analyze(fi.files[0])); });
 $("videoTitle").addEventListener("input", e => { $("feedTitle").textContent = e.target.value || "Your Video Title Here"; });
+if ($("channelStage")) $("channelStage").addEventListener("change", () => {
+  if (!current) return;
+  const s = scoreFeatures(current.features);
+  current = { ...current, ctr: s.ctr, ctrRaw: s.ctrRaw, ctrConf: s.ctrConf, stage: s.stage };
+  renderMain(current);
+});
 
 $("saveBtn").addEventListener("click", () => {
   if (!current) return;

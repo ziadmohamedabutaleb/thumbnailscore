@@ -36,25 +36,28 @@ Every reported row makes the next creator's estimate more accurate. That dataset
 
 ## Methodology
 
-Model `heuristic-0.1` is a transparent weighted score:
+Model `heuristic-0.2` is a transparent weighted score:
 
 ```
 score = 0.20·contrast + 0.20·text + 0.25·face + 0.15·color + 0.20·readability
-estimated CTR ≈ 1.2% + 8.5% · (score/100), shown as a ±28% range
+raw CTR ≈ 1.2% + 8.5% · (score/100)
+adjusted CTR = 1.8% + (raw − 1.8%) · shrink(stage)
+  shrink: new channel 0.25 · growing 0.55 · established 1.0
+  range spread: new ±45% · growing ±35% · established ±28%
 ```
 
-Each factor is computed from image statistics (luminance mean/std, saturation, edge density, skin-region ratio, small-size contrast retention) with documented curves in `app.js`. Face detection currently uses a skin-region heuristic (works offline, zero dependencies); a `face-api.js` upgrade path is planned. As real reports accumulate, weights will be refit by regression against the dataset and the model version bumped — every saved project keeps the version it was scored with.
+The 0–100 score rates the thumbnail itself; the CTR estimate adjusts for channel stage, because the same thumbnail earns very different CTRs on a brand-new channel versus an established one. Each factor is computed from image statistics (luminance mean/std, saturation, edge density, skin-region ratio, small-size contrast retention) with documented curves in `app.js`. Face detection currently uses a skin-region heuristic (works offline, zero dependencies); a `face-api.js` upgrade path is planned. As real reports accumulate, weights and shrink factors will be refit against the dataset and the model version bumped — every saved project keeps the version it was scored with.
 
 ### Honest calibration example
 
 Scored 2026-12-17 on the Epic Tales channel:
 
-| Thumbnail | Score | Est. CTR | Real CTR | Impressions |
-|---|---|---|---|---|
-| Fox mascot "SMART BUT BROKE?" | **81** | 5.8–10.3% | **0.9%** | 114 |
-| Whiteboard-style "DOCTORS GO BROKE?" | **60** | 4.5–8.1% | pending | — |
+| Thumbnail | Score | v0.1 est. | v0.2 est. (new channel) | Real CTR | Impressions |
+|---|---|---|---|---|---|
+| Fox mascot "SMART BUT BROKE?" | **81** | 5.8–10.3% | **1.9–4.9%** | **0.9%** | 114 |
+| Whiteboard-style "DOCTORS GO BROKE?" | **60** | 4.5–8.1% | **1.6–4.2%** | pending | — |
 
-The fox thumbnail scored 81 (contrast 92, color 100, readability 94) yet earned 0.9% CTR on a brand-new channel with only 114 impressions — a reminder that CTR also depends on channel size, traffic source, and title pairing, which v0.1 does not model. This miss is exactly the kind of row the dataset needs: it teaches the model to discount early-channel estimates. We publish our misses, not just our wins.
+The fox thumbnail scored 81 (contrast 92, color 100, readability 94) yet earned 0.9% CTR on a brand-new channel with only 114 impressions — a reminder that CTR also depends on channel size, traffic source, and title pairing, which v0.1 did not model. **v0.2 fixes exactly this**: it shrinks CTR estimates toward a new-channel baseline and labels confidence, cutting the fox estimate from 5.8–10.3% to 1.9–4.9%. One real row taught the model that lesson — that is the flywheel working. We publish our misses, not just our wins.
 
 ## Run it
 
@@ -72,7 +75,8 @@ Or deploy free with **GitHub Pages**: repo Settings → Pages → Deploy from br
 
 - [ ] `face-api.js` emotion detection (shocked/happy/sad) with heuristic fallback
 - [ ] OCR word counting (Tesseract.js) for exact text scoring
-- [ ] Regression-refit weights from the growing dataset (model v0.2)
+- [x] Channel-stage CTR calibration from first real rows (model v0.2)
+- [ ] Regression-refit weights from the growing dataset (model v0.3)
 - [ ] Title–thumbnail pairing score (does the text repeat the title?)
 - [ ] Community template library (winning layouts contributed by creators)
 - [ ] Optional hosted version with accounts + cloud project sync
